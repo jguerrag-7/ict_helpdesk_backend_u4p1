@@ -8,13 +8,17 @@ Proyecto base de la práctica U4-P1.
 
 ## Instalación
 
+Descomprimir `inicio-U4P1.zip` y abrir una terminal en la carpeta `servidor`:
+
 ```bash
-git clone <url-del-repositorio> ict_helpdesk_backend_u4p1
-cd ict_helpdesk_backend_u4p1
 cp .env.example .env
 ```
 
 Completar en `.env`: `POSTGRES_PASSWORD`, `SUPERVISOR_EMAIL`, `SUPERVISOR_PASSWORD`.
+
+Completar también los datos de prueba: `SEED_DEMO_USERS=true`, `DEMO_TECHNICIAN_EMAIL`, `DEMO_USER_EMAIL` y `DEMO_USERS_PASSWORD`. Sin ellos no se crean el usuario, el técnico ni los tickets de prueba. Usar un correo distinto para cada cuenta.
+
+Las contraseñas de las cuentas deben tener al menos 10 caracteres y no ser comunes ni solo números.
 
 ```bash
 docker compose up --build -d
@@ -24,7 +28,21 @@ Si el puerto 5432 u 8000 está ocupado, cambiar `POSTGRES_PORT` o `API_PORT` en 
 
 ## GitHub Codespaces
 
-Si la computadora no puede ejecutar Docker Desktop: en GitHub, **Code → Codespaces → Create codespace on main**, y seguir allí los pasos de instalación desde `cp .env.example .env`.
+Si la computadora no puede ejecutar Docker Desktop:
+
+1. Descomprimir `inicio-U4P1.zip`.
+2. Crear en GitHub un repositorio propio, privado y vacío.
+3. Subir el contenido descomprimido, no el archivo ZIP. En una terminal, dentro de la carpeta que contiene `servidor` y `cliente`:
+
+```bash
+git init -b main
+git add .
+git commit -m "Proyecto base U4-P1"
+git remote add origin <url-del-repositorio-propio>
+git push -u origin main
+```
+
+4. En ese repositorio, **Code → Codespaces → Create codespace on main**. Abrir una terminal en `servidor` y seguir los pasos de instalación desde `cp .env.example .env`.
 
 ## Entorno virtual
 
