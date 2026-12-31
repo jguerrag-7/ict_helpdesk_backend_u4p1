@@ -147,22 +147,10 @@ Con `SEED_DEMO_USERS=true` y los datos `DEMO_*` completos en `.env`, se crean cu
 
 Los errores generales devuelven `{"detail": "mensaje"}`. Los de validación devuelven una lista de mensajes por campo: `{"title": ["mensaje"]}`.
 
-## Tickets de la práctica
-
-Genera 60 tickets ficticios con el código que asigna el docente. El mismo código produce siempre los mismos tickets, y repetir el comando los reemplaza:
-
-```bash
-docker compose exec api python manage.py generate_tickets <código>
-```
-
-Con entorno virtual: `python manage.py generate_tickets <código>`.
-
-Los tickets se crean entre el 2026-10-01 y el 2026-11-30. Usar ese rango en los indicadores para no mezclar otros tickets.
-
 ## Indicadores
 
 ```text
-GET /api/indicators/?date_from=2026-10-01&date_to=2026-11-30
+GET /api/indicators/
 ```
 
 Solo para el rol Supervisor. Las dos fechas son opcionales.
